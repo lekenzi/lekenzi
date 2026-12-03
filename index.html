@@ -48,10 +48,10 @@
       <div>
         <h3>AI Engineer I <span>· Bayer</span></h3>
         <ul>
-          <li>Built AI agents and agentic workflows on LLMs and RAG, cutting approval processes <b>from days to minutes</b>.</li>
-          <li>Designed backend services and REST APIs for agent orchestration and enterprise data integration.</li>
-          <li>Work with teams to find repetitive work worth automating, keeping agents deterministic wherever correctness matters.</li>
-          <li>Led API testing and QA for AI-driven systems, improving reliability of production workflows.</li>
+          <li>Build AI agents with <b>Pydantic AI</b> and RAG for procurement approvals on SAP S/4HANA, cutting approvals <b>from days to minutes</b> for 200–300 users.</li>
+          <li>Built the backend around them: REST APIs for agent orchestration and enterprise data integration, deployed to AWS ECS Fargate through CI/CD.</li>
+          <li>Added deterministic guardrails and validation so every agent output can be checked and audited, across <b>5,000+</b> line-item changes.</li>
+          <li>Led API testing and QA for the production agent workflows.</li>
         </ul>
       </div>
     </div>
@@ -85,20 +85,25 @@
   <section class="reveal">
     <h2>Selected projects</h2>
     <div class="grid">
-      <div class="card">
-        <h3>Sync'em</h3>
-        <p>Workforce and project management platform built in an 8-person Scrum team, with LLM + RAG assistants for HR queries and onboarding.</p>
-        <div class="tags"><span>FastAPI</span><span>Vue</span><span>Celery</span><span>RAG</span></div>
-      </div>
+      <a class="card" href="https://github.com/21f3002473/soft-engg-project-sep-2025-se-SEP-25">
+        <h3>Sync'em <i>↗</i></h3>
+        <p>IIT Madras team project: a workforce and project management platform. I owned the project management module, wired in the LangGraph agents, and set up the Celery and Redis background jobs.</p>
+        <div class="tags"><span>FastAPI</span><span>Vue</span><span>LangGraph</span><span>Celery</span></div>
+      </a>
       <a class="card" href="https://github.com/lekenzi/QuizNexus">
         <h3>QuizNexus <i>↗</i></h3>
-        <p>Full-stack quiz platform with an AI student advisor that reads quiz history and recommends what to study next.</p>
-        <div class="tags"><span>Flask</span><span>Vue</span><span>LangGraph</span><span>Redis</span></div>
+        <p>Quiz platform with admin and student portals. A LangGraph advisor reads each student's results, finds weak topics and writes study suggestions into daily reminders and monthly reports.</p>
+        <div class="tags"><span>Flask</span><span>Vue</span><span>LangGraph</span><span>Celery</span></div>
       </a>
       <a class="card" href="https://github.com/lekenzi/ImageColorization">
-        <h3>ImageColorization <i>↗</i></h3>
-        <p>PyTorch model that colorizes grayscale images using UNet and GAN techniques, packaged as a reusable module.</p>
-        <div class="tags"><span>PyTorch</span><span>UNet</span><span>GAN</span></div>
+        <h3>Image Colorization <i>↗</i></h3>
+        <p>Final-year project: colorizes black-and-white photos with a pix2pix-style GAN (U-Net generator, PatchGAN discriminator). Packaged as a pip-installable tool with tests, CI and released weights.</p>
+        <div class="tags"><span>PyTorch</span><span>U-Net</span><span>GAN</span></div>
+      </a>
+      <a class="card" href="https://github.com/lekenzi/Vehicle_Parking">
+        <h3>SpotFinder <i>↗</i></h3>
+        <p>Parking booking app with user and admin roles: search lots, book spots, track reservations, and revenue and occupancy charts for admins.</p>
+        <div class="tags"><span>Flask</span><span>SQLAlchemy</span><span>Jinja</span></div>
       </a>
     </div>
   </section>
@@ -106,18 +111,18 @@
   <section class="reveal">
     <h2>Skills</h2>
     <dl class="skills">
-      <dt class="mono">Languages</dt><dd>Python, C/C++, Go, SQL, Bash</dd>
-      <dt class="mono">GenAI &amp; RAG</dt><dd>Pydantic AI, CrewAI, Hugging Face, FAISS, Qdrant</dd>
+      <dt class="mono">Languages</dt><dd>Python, C/C++, SQL, Bash</dd>
+      <dt class="mono">Agents &amp; RAG</dt><dd>Pydantic AI, LangGraph, LangChain, CrewAI, RAG, FAISS, Qdrant, Hugging Face</dd>
       <dt class="mono">AI / ML</dt><dd>PyTorch, scikit-learn, OpenCV, CLIP, vision-language models</dd>
       <dt class="mono">Backend</dt><dd>FastAPI, REST APIs, PostgreSQL, Redis, Docker, CI/CD</dd>
-      <dt class="mono">Cloud &amp; Ops</dt><dd>AWS EC2, CloudWatch, PagerDuty, Linux</dd>
+      <dt class="mono">Cloud &amp; Ops</dt><dd>AWS (ECS Fargate, EC2, CloudWatch), PagerDuty, Linux</dd>
     </dl>
   </section>
 
   <section class="reveal">
     <h2>Education</h2>
     <div class="edu">
-      <div class="mono">2021 — Now</div>
+      <div class="mono">2021 — 2027</div>
       <div><h3>IIT Madras</h3><p>BS in Programming &amp; Data Science · Diplomas in Data Science and Programming completed</p></div>
     </div>
     <div class="edu">

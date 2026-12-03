@@ -47,7 +47,7 @@ li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:1px;
 li b{color:var(--ink);font-weight:500}
 
 /* projects */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
 .card{display:flex;flex-direction:column;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:12px;
   transition:border-color .25s,transform .25s}
 a.card:hover{border-color:var(--accent);transform:translateY(-3px)}
