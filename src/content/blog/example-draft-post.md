@@ -6,7 +6,6 @@ tags:
   - meta
 draft: true
 readingTime: 1
-ogImage: /og/example-draft-post.png
 ---
 
 This post exists to test the blog pipeline end to end. Because `draft: true` is set, it is

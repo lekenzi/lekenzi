@@ -288,6 +288,18 @@ async function og() {
     const isPost = e.kind === 'blog';
     const url = isPost ? `/og/${e.slug}.png` : `/og/projects/${e.slug}.png`;
     const out = join(PUBLIC, url);
+    // Drafts get no share image: everything in public/ is deployed, so it would leak the draft.
+    if (isPost && e.data.draft !== false) {
+      if (existsSync(out)) {
+        if (CHECK) pending.push(`${rel(out)}: draft has an OG image; it would be published`);
+        else { unlinkSync(out); touched.add(out); console.log(`  removed ${rel(out)} (draft)`); }
+      }
+      if (e.data.ogImage !== undefined) {
+        if (CHECK) pending.push(`${rel(e.file)}:ogImage: drafts should not have one`);
+        else { e.doc.delete('ogImage'); e.data = e.doc.toJS() as Record<string, any>; save(e); }
+      }
+      continue;
+    }
     if (CHECK) {
       if (e.data.ogImage !== url) pending.push(`${rel(e.file)}:ogImage: should be ${url}`);
       else if (!existsSync(out)) pending.push(`${rel(e.file)}:ogImage: ${rel(out)} is missing`);
