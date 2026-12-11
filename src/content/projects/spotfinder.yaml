@@ -1,0 +1,28 @@
+title: SpotFinder
+slug: spotfinder
+order: 4
+featured: true
+kicker: Full stack · 2025
+lede: "A parking booking app: drivers find a lot, book a spot and see their history; admins run the lots and watch revenue and occupancy."
+period: May – Jul 2025
+summary: "Parking booking app with user and admin roles: search lots, book spots, track reservations, and revenue and occupancy charts for admins."
+tags:
+  - Flask
+  - SQLAlchemy
+  - Jinja
+meta:
+  role: Solo, end to end
+  when: May – Jul 2025
+  context: IIT Madras, Modern App Dev I
+  stack: Flask, Jinja, SQLAlchemy, Chart.js
+built:
+  - "**Drivers** search lots by location, book a spot with their vehicle details, release it when they leave, and see active and past reservations with costs."
+  - "**Admins** add and edit lots and spots, manage users, track every reservation, and see revenue and occupancy charts."
+  - A server-rendered **Flask** app with 21 routes split into auth, user and admin, **SQLite** through SQLAlchemy with migrations, and Flask-Login sessions with hashed passwords.
+diagram: SpotFinder
+diagramCaption: Three route groups share one app and four tables.
+links:
+  - label: Code on GitHub ↗
+    url: https://github.com/lekenzi/Vehicle_Parking
+    primary: true
+ogImage: /og/projects/spotfinder.png

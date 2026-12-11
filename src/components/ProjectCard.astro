@@ -1,10 +1,12 @@
 ---
-import type { Project } from '../data/projects';
-interface Props { project: Project }
-const { project: p } = Astro.props;
+/** The small card used in "Selected projects" on the home page. */
+import { projectUrl, type ProjectEntry } from '../lib/projects';
+interface Props { project: ProjectEntry }
+const { project } = Astro.props;
+const p = project.data;
 ---
-<a class="card" href={p.links[0].href}>
+<a class="card" href={projectUrl(project)}>
   <h3>{p.title} <i>↗</i></h3>
-  <p>{p.summary}</p>
+  <p>{p.summary ?? p.lede}</p>
   <div class="tags">{p.tags.map(t => <span>{t}</span>)}</div>
 </a>

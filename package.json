@@ -11,13 +11,38 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "check-links": "node scripts/check-links.mjs dist",
-    "astro": "astro"
+    "astro": "astro",
+    "process": "tsx scripts/process-content.ts",
+    "process:check": "tsx scripts/process-content.ts --check",
+    "prepare": "simple-git-hooks"
   },
   "dependencies": {
-    "astro": "^7.5.0"
+    "@astrojs/react": "^7.1.10",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
+    "@keystatic/astro": "^6.0.0",
+    "@keystatic/core": "^0.6.10",
+    "astro": "^7.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "typescript": "^6.0.3"
+    "@fontsource/geist-mono": "^5.3.1",
+    "@fontsource/geist-sans": "^5.3.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "lint-staged": "^17.7.0",
+    "satori": "^0.64.3",
+    "sharp": "^0.35.6",
+    "simple-git-hooks": "^2.14.0",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "yaml": "^2.9.1"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "npx lint-staged"
   }
 }

@@ -19,6 +19,4 @@ export const monthYear = (d: Date) =>
 export const fullDate = (d: Date) =>
   d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
-/** Minutes to read at ~220 words per minute, at least 1. */
-export const readingMinutes = (body = '') =>
-  Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 220));
+export { readingTime } from './reading-time';

@@ -1,0 +1,48 @@
+title: Image Colorization
+slug: image-colorization
+order: 3
+featured: true
+kicker: Deep learning · Final-year project · 2024
+lede: A GAN that adds colour to black-and-white photos, aimed at historical images. My final-year project at REVA University, later rebuilt as an installable Python tool.
+period: Apr – May 2024
+summary: "Final-year project: colorizes black-and-white photos with a pix2pix-style GAN (U-Net generator, PatchGAN discriminator). Packaged as a pip-installable tool with tests, CI and released weights."
+tags:
+  - PyTorch
+  - U-Net
+  - GAN
+meta:
+  role: Model and code
+  when: Apr – May 2024
+  context: REVA University, B.Tech final year
+  stack: PyTorch, U-Net, PatchGAN, scikit-image
+stats:
+  - value: 54.4M
+    label: generator parameters
+  - value: 70×70
+    label: patch the discriminator judges
+  - value: 10k
+    label: COCO images, 8k train / 2k val
+  - value: v0.1.0
+    label: released weights
+built:
+  - Started from a **TensorFlow version** of Zhang et al.'s colorization CNN trained with plain MSE, which gave flat, brownish colours. Rebuilt it in **PyTorch as a pix2pix-style conditional GAN**.
+  - Packaged it as an **installable tool** with two commands, `colorize-train` and `colorize`, that runs on Apple Silicon, CUDA or CPU.
+  - Full-resolution output, shape and smoke tests, CI with linting, and pretrained weights on a GitHub release.
+  - A design write-up that compares the code with the pix2pix paper and lists its limits honestly.
+next: Measure it. Add PSNR, SSIM and a colourfulness score on the validation set, then try a pretrained encoder, which should fix the muted colours on rare objects.
+diagram: Colorization
+diagramCaption: "Training setup. At inference only the top row runs: the 256×256 colour prediction is upsampled onto the full-size lightness channel, so the output keeps the original's size and sharpness."
+links:
+  - label: Code on GitHub ↗
+    url: https://github.com/lekenzi/ImageColorization
+    primary: true
+  - label: Model write-up ↗
+    url: https://github.com/lekenzi/ImageColorization/blob/main/docs/MODEL.md
+    primary: false
+body: |
+  #### How it works
+
+  The photo is converted to Lab colour space. The lightness channel L is already the grayscale image, so the network only has to predict the two colour channels, a and b. A U-Net generator paints them in, and a PatchGAN discriminator judges each 70×70 patch of the result for whether its colours look real for that grayscale image.
+
+  Training mixes two signals: an L1 loss keeps colours close to the original, and the adversarial loss pushes them away from a safe, washed-out brown. The L1 term is weighted 100×, following pix2pix.
+ogImage: /og/projects/image-colorization.png

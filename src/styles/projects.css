@@ -1,0 +1,34 @@
+/* Projects list + detail pages. global.css is the original stylesheet, kept unchanged. */
+
+/* list: tag filters (hidden until the script runs, so no-JS shows every card) */
+.filters[hidden],.tile[hidden]{display:none}
+.filters .btn{cursor:pointer;color:var(--muted)}
+.filters .btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.tiles{margin-top:56px}
+
+/* list: cards with thumbnails */
+.tile .thumb{margin:-20px -20px 16px;padding:12px;aspect-ratio:680/330;overflow:hidden;
+  background:var(--bg);border-bottom:1px solid var(--line);border-radius:12px 12px 0 0}
+.tile .thumb svg,.tile .thumb img{width:100%;height:100%;display:block;object-fit:cover}
+.tile .thumb img{border-radius:6px}
+.tile .kicker,.project-kicker{font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.tile p{margin-bottom:14px}
+.tile .period{margin-top:12px;font-size:11px}
+
+/* detail */
+.project-kicker{font-size:12px;margin:28px 0 0}
+.project-kicker+h1{margin-top:10px}
+.case.detail{margin-top:0;padding-top:0;border-top:0}
+.cover{margin:24px 0 0}
+.cover img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:22px}
+.gallery img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}
+.gallery figcaption{font:12px var(--mono);color:var(--muted);margin-top:8px}
+.case .body{margin-top:0}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:72px}
+.pager a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:border-color .2s}
+.pager a:hover{border-color:var(--accent)}
+.pager .next{text-align:right;grid-column:2}
+.pager span{display:block;font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pager b{font-weight:600}
+@media (max-width:560px){.pager{grid-template-columns:1fr}.pager .next{grid-column:1}}

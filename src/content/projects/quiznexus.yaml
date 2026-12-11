@@ -1,0 +1,34 @@
+title: QuizNexus
+slug: quiznexus
+order: 1
+featured: true
+kicker: AI advisor · Full stack · 2025
+lede: A quiz platform with admin and student portals, background jobs, and a LangGraph agent that reads each student's results and tells them what to study next.
+period: May – Jul 2025, agent added Nov 2025
+summary: Quiz platform with admin and student portals. A LangGraph advisor reads each student's results, finds weak topics and writes study suggestions into daily reminders and monthly reports.
+tags:
+  - Flask
+  - Vue
+  - LangGraph
+  - Celery
+meta:
+  role: Solo, end to end
+  when: May – Jul 2025, agent added Nov 2025
+  context: IIT Madras, Modern App Dev II
+  stack: Flask, Vue 3, Celery, Redis, LangGraph
+problem: Quiz apps show students a score and stop there. A student who keeps failing one chapter gets no nudge, and admins have no easy way to see who is falling behind.
+built:
+  - "A **Flask REST API** with JWT auth and separate admin and student roles, on 8 SQLAlchemy models: users, subjects, chapters, quizzes, questions, responses, scores and preferences."
+  - A **Vue 3 single-page app** with Vue Router, Vuex and Chart.js dashboards for scores and progress, plus admin screens to manage subjects, chapters and timed quizzes.
+  - "**Celery and Redis background jobs** on a beat schedule: scoring quizzes once they close, daily reminders, a monthly report on the 1st at 09:00, and CSV exports on demand."
+  - "An **AI student advisor** built as a five-step LangGraph pipeline on Groq (Llama 3.1 70B): analyse performance → find weak topics → write study suggestions → add a motivational note → compile the report that goes into reminders and monthly emails."
+  - CI on GitHub Actions that formats the backend with Black and isort on every push.
+learned: Putting the agent inside scheduled jobs instead of the request path kept the app fast and made the LLM's slowness and occasional failures invisible to students. That's the same pattern I now use for agents in production.
+next: Add an evaluation set for the advisor's suggestions, so a prompt or model change can be checked before it ships.
+diagram: QuizNexus
+diagramCaption: How the pieces talk to each other. The advisor runs inside the background jobs, so students get advice in their reminders without waiting on an LLM call.
+links:
+  - label: Code on GitHub ↗
+    url: https://github.com/lekenzi/QuizNexus
+    primary: true
+ogImage: /og/projects/quiznexus.png
