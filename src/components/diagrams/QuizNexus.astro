@@ -1,0 +1,24 @@
+---
+// Architecture diagram for the QuizNexus case study. SVG copied verbatim from the old projects.html.
+---
+<svg class="d" viewBox="0 0 680 330" role="img" aria-label="QuizNexus architecture: Vue app calls a Flask API backed by SQLite; Celery jobs via Redis send emails and run the LangGraph advisor on Groq">
+  <defs><marker id="qa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa0b4"/></marker></defs>
+  <rect class="box" x="20" y="40" width="150" height="56" rx="8"/><text x="95" y="64" text-anchor="middle">Vue 3 SPA</text><text class="s" x="95" y="82" text-anchor="middle">student + admin</text>
+  <rect class="acc" x="225" y="40" width="200" height="56" rx="8"/><text x="325" y="64" text-anchor="middle">Flask REST API</text><text class="s" x="325" y="82" text-anchor="middle">JWT · roles · caching</text>
+  <rect class="box" x="480" y="40" width="180" height="56" rx="8"/><text x="570" y="64" text-anchor="middle">SQLite</text><text class="s" x="570" y="82" text-anchor="middle">8 SQLAlchemy models</text>
+  <rect class="box" x="20" y="170" width="150" height="56" rx="8"/><text x="95" y="194" text-anchor="middle">Redis</text><text class="s" x="95" y="212" text-anchor="middle">broker + cache</text>
+  <rect class="box" x="225" y="170" width="200" height="56" rx="8"/><text x="325" y="194" text-anchor="middle">Celery worker + beat</text><text class="s" x="325" y="212" text-anchor="middle">scoring · emails · reports</text>
+  <rect class="acc" x="480" y="170" width="180" height="56" rx="8"/><text x="570" y="194" text-anchor="middle">LangGraph advisor</text><text class="s" x="570" y="212" text-anchor="middle">5-step pipeline</text>
+  <rect class="box" x="225" y="262" width="200" height="50" rx="8"/><text x="325" y="284" text-anchor="middle">Email (MailHog)</text><text class="s" x="325" y="300" text-anchor="middle">daily + monthly</text>
+  <rect class="box" x="480" y="262" width="180" height="50" rx="8"/><text x="570" y="284" text-anchor="middle">Groq</text><text class="s" x="570" y="300" text-anchor="middle">Llama 3.1 70B</text>
+  <path class="ln" d="M170 68H222" marker-end="url(#qa)"/>
+  <path class="ln" d="M425 68H477" marker-end="url(#qa)"/>
+  <path class="ln" d="M325 96V130H95V167" marker-end="url(#qa)"/>
+  <text class="s" x="210" y="124">enqueue jobs</text>
+  <path class="ln" d="M170 198H222" marker-end="url(#qa)"/>
+  <path class="ln a" d="M425 198H477" marker-end="url(#qa)"/>
+  <path class="ln" d="M325 226V259" marker-end="url(#qa)"/>
+  <path class="ln a" d="M570 226V259" marker-end="url(#qa)"/>
+  <path class="ln" d="M425 182H450V96" marker-end="url(#qa)"/>
+  <text class="s" x="456" y="140">reads scores</text>
+</svg>

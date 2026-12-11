@@ -1,0 +1,13 @@
+---
+interface Props {
+  /** home: © year · back-home: "← Back to home" · all-posts: "← All posts" */
+  variant: 'home' | 'back-home' | 'all-posts';
+}
+const { variant } = Astro.props;
+---
+<footer class="mono">
+  {variant === 'home' && <span>© <span id="yr"></span> Deon Levon Dmello</span>}
+  {variant === 'back-home' && <a href="/">← Back to home</a>}
+  {variant === 'all-posts' && <a href="/blog.html">← All posts</a>}
+  <a href="mailto:deondmello@gmail.com">deondmello@gmail.com ↗</a>
+</footer>

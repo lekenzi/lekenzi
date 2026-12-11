@@ -1,0 +1,9 @@
+---
+/** Figure wrapper for an architecture diagram. The SVG goes in the slot. */
+interface Props { caption: string }
+const { caption } = Astro.props;
+---
+<figure class="diagram">
+  <slot />
+  <figcaption>{caption}</figcaption>
+</figure>

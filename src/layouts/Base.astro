@@ -1,0 +1,77 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  /** <title> and, unless ogTitle is given, og:title */
+  title: string;
+  /** <meta name="description"> */
+  description: string;
+  /** og:description; defaults to description */
+  ogDescription?: string;
+  ogTitle?: string;
+  /** Absolute URL for og:url; omitted when not given */
+  ogUrl?: string;
+  ogType?: 'website' | 'article';
+  /** Which footer link to show on the left (see Footer.astro) */
+  footer?: 'home' | 'back-home' | 'all-posts';
+}
+
+const {
+  title,
+  description,
+  ogDescription = description,
+  ogTitle = title,
+  ogUrl,
+  ogType = 'website',
+  footer = 'back-home',
+} = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta property="og:title" content={ogTitle}>
+<meta property="og:description" content={ogDescription}>
+<meta property="og:type" content={ogType}>
+{ogUrl && <meta property="og:url" content={ogUrl}>}
+<meta property="og:image" content="https://deondmello.me/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script is:inline>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<slot name="head" />
+</head>
+<body>
+<main>
+  <Header>
+    <slot name="hero" />
+  </Header>
+
+  <slot />
+
+  <Footer variant={footer} />
+</main>
+<!-- Inline so it can never fail to load and leave .reveal sections hidden. -->
+<script is:inline>
+(() => {
+  const yr = document.getElementById('yr');
+  if (yr) yr.textContent = new Date().getFullYear();
+  const c = document.getElementById('clock');
+  const tick = () => c.textContent = 'Bengaluru · ' + new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:false}) + ' IST';
+  tick(); setInterval(tick, 30000);
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+</script>
+<slot name="scripts" />
+</body>
+</html>

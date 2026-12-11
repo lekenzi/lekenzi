@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import Job from '../components/Job.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { experience } from '../data/experience';
+import { featured } from '../data/projects';
+import { skills } from '../data/skills';
+import { education } from '../data/education';
+---
+<Base
+  title="Deon Levon Dmello | AI Engineer"
+  description="Deon Levon Dmello, AI Engineer at Bayer. Building AI agents, RAG workflows and backend systems for production."
+  ogDescription="AI agents, RAG workflows and backend systems that turn slow enterprise processes into fast, production-ready ones."
+  ogUrl="https://deondmello.me/"
+  footer="home"
+>
+  <Fragment slot="hero">
+    <h1>Deon Levon Dmello</h1>
+    <p class="tagline">I build <b>AI agents, RAG workflows and backend systems</b> that turn slow enterprise processes into fast, production-ready ones.</p>
+    <div class="links">
+      <a class="btn primary" href="/Deon_Dmello_Resume.pdf">Résumé ↗</a>
+      <a class="btn" href="mailto:deondmello@gmail.com">Email</a>
+      <a class="btn" href="https://www.linkedin.com/in/deon-dmello">LinkedIn</a>
+      <a class="btn" href="https://github.com/lekenzi">GitHub</a>
+    </div>
+  </Fragment>
+
+  <Section title="About">
+    <p class="about">I've built end-to-end systems across LLM applications, computer vision and backend infrastructure. What I care about is taking a messy business process and turning it into something reliable: well-orchestrated models, clean APIs, and the testing that keeps them honest in production.</p>
+  </Section>
+
+  <Section title="Experience">
+    {experience.map(job => <Job job={job} />)}
+  </Section>
+
+  <Section title="Selected projects">
+    <div class="grid">
+      {featured.map(p => <ProjectCard project={p} />)}
+    </div>
+    <a class="more" href="/projects.html">Read the full case studies, with architecture diagrams →</a>
+  </Section>
+
+  <Section title="Skills">
+    <dl class="skills">
+      {skills.map(s => <Fragment><dt class="mono">{s.label}</dt><dd>{s.items}</dd></Fragment>)}
+    </dl>
+  </Section>
+
+  <Section title="Education">
+    {education.map(e => (
+      <div class="edu">
+        <div class="mono">{e.years}</div>
+        <div><h3>{e.school}</h3><p>{e.detail}</p></div>
+      </div>
+    ))}
+  </Section>
+
+  <!-- Pixel cats: home page only. -->
+  <script is:inline slot="scripts" src="/cats.js" defer></script>
+</Base>

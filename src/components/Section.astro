@@ -1,0 +1,9 @@
+---
+/** A home-page section: the mono h2 with the rule after it, then the content. */
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<section class="reveal">
+  <h2>{title}</h2>
+  <slot />
+</section>

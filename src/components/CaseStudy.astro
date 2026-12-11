@@ -1,0 +1,56 @@
+---
+import type { Project } from '../data/projects';
+import Diagram from './Diagram.astro';
+import QuizNexus from './diagrams/QuizNexus.astro';
+import Syncem from './diagrams/Syncem.astro';
+import Colorization from './diagrams/Colorization.astro';
+import SpotFinder from './diagrams/SpotFinder.astro';
+
+/** Project slug → its diagram component. Add new projects here. */
+const diagrams: Record<string, typeof QuizNexus> = {
+  quiznexus: QuizNexus,
+  syncem: Syncem,
+  colorization: Colorization,
+  spotfinder: SpotFinder,
+};
+
+interface Props { project: Project }
+const { project: p } = Astro.props;
+const Svg = diagrams[p.slug];
+---
+<article class="case reveal" id={p.slug}>
+  <div class="kicker">{p.kicker}</div>
+  <h3>{p.title}</h3>
+  <p class="lede">{p.lede}</p>
+  <dl class="meta">
+    {p.meta.map(m => <div><dt>{m.label}</dt><dd>{m.value}</dd></div>)}
+  </dl>
+
+  {p.stats && (
+    <div class="stats">
+      {p.stats.map(s => <div><b>{s.value}</b><span>{s.label}</span></div>)}
+    </div>
+  )}
+
+  {p.problem && <Fragment><h4>The problem</h4><p set:html={p.problem} /></Fragment>}
+
+  {p.how && (
+    <Fragment>
+      <h4>How it works</h4>
+      {p.how.map(t => <p set:html={t} />)}
+      <Diagram caption={p.diagramCaption}>{Svg && <Svg />}</Diagram>
+    </Fragment>
+  )}
+
+  <h4>What I built</h4>
+  <ul>
+    {p.built.map(b => <li set:html={b} />)}
+  </ul>
+
+  {!p.how && <Diagram caption={p.diagramCaption}>{Svg && <Svg />}</Diagram>}
+
+  {p.learned && <Fragment><h4>What I learned</h4><p set:html={p.learned} /></Fragment>}
+  {p.next && <Fragment><h4>What I'd do next</h4><p set:html={p.next} /></Fragment>}
+
+  <div class="links">{p.links.map((l, i) => <a class={i === 0 ? 'btn primary' : 'btn'} href={l.href}>{l.label}</a>)}</div>
+</article>

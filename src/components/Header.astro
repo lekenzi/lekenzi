@@ -1,0 +1,25 @@
+---
+/**
+ * The one header used on every page. The top line and the tab bar are identical
+ * everywhere (same markup, same size), so nothing shifts when switching tabs.
+ * Page-specific hero content (h1, tagline, buttons) goes in the default slot.
+ */
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/(index)?$/, '') || '/';
+const active =
+  path === '/' ? 'home'
+  : path === '/projects' ? 'projects'
+  : path === '/blog' || path.startsWith('/posts/') ? 'blog'
+  : '';
+
+const tabs = [
+  { id: 'home', label: 'Home', href: '/' },
+  { id: 'projects', label: 'Projects', href: '/projects.html' },
+  { id: 'blog', label: 'Blog', href: '/blog.html' },
+  { id: 'resume', label: 'Résumé', href: '/Deon_Dmello_Resume.pdf' },
+];
+---
+<header>
+  <div class="top mono"><span><span class="dot"></span>AI Engineer · Bayer</span><span id="clock">Bengaluru</span></div>
+  <nav class="nav">{tabs.map(t => <a href={t.href} class={t.id === active ? 'on' : undefined} aria-current={t.id === active ? 'page' : undefined}>{t.label}</a>)}</nav>
+  <slot />
+</header>

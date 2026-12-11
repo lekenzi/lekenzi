@@ -1,0 +1,14 @@
+---
+import type { Job } from '../data/experience';
+interface Props { job: Job }
+const { job } = Astro.props;
+---
+<div class="job">
+  <div class="when mono">{job.period}<br>{job.location}</div>
+  <div>
+    <h3>{job.role} <span>· {job.company}</span></h3>
+    <ul>
+      {job.bullets.map(b => <li set:html={b} />)}
+    </ul>
+  </div>
+</div>

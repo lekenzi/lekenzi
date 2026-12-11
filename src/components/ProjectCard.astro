@@ -1,0 +1,10 @@
+---
+import type { Project } from '../data/projects';
+interface Props { project: Project }
+const { project: p } = Astro.props;
+---
+<a class="card" href={p.links[0].href}>
+  <h3>{p.title} <i>↗</i></h3>
+  <p>{p.summary}</p>
+  <div class="tags">{p.tags.map(t => <span>{t}</span>)}</div>
+</a>

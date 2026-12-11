@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPosts, monthYear } from '../lib/posts';
+
+// The list shows published posts only, even in dev (drafts are reachable by URL in dev).
+const posts = await getPosts({ includeDrafts: false });
+---
+<Base
+  title="Blog | Deon Levon Dmello"
+  description="Writing by Deon Levon Dmello on AI agents in production, evaluation and the systems around them."
+  ogDescription="Notes on AI agents in production, evaluation and the systems around them."
+  ogUrl="https://deondmello.me/blog.html"
+>
+  <Fragment slot="hero">
+    <h1>Writing</h1>
+    <p class="tagline">Notes on <b>AI agents in production</b>: making them correct, testing them, and building the systems they run on.</p>
+  </Fragment>
+
+  <section class="reveal">
+    <h2>Posts</h2>
+    {posts.length > 0 ? (
+      posts.map(p => (
+        <a class="post" href={`/posts/${p.id}.html`}>
+          <div class="mono">{monthYear(p.data.date)}</div>
+          <div><h3>{p.data.title}</h3><p>{p.data.summary}</p></div>
+        </a>
+      ))
+    ) : (
+      <div class="empty">
+        <h3>First posts are on the way</h3>
+        <p>I'm writing up what I've learned building agents and the platforms around them. Coming up:</p>
+        <ul class="soon">
+          <li>Why I run LLM agents in background jobs, not in the request path</li>
+          <li>Testing agents: replaying runs and measuring how often they pass every time</li>
+          <li>Building Relay: a multi-tenant job API for LLM work, step by step</li>
+        </ul>
+      </div>
+    )}
+  </section>
+</Base>
