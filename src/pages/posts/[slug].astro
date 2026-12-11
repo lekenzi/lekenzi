@@ -1,7 +1,8 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { getPosts, fullDate, readingMinutes, type Post } from '../../lib/posts';
+import { Image } from 'astro:assets';
+import { getPosts, fullDate, readingTime, type Post } from '../../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -11,7 +12,8 @@ export async function getStaticPaths() {
 interface Props { post: Post }
 const { post } = Astro.props;
 const { Content } = await render(post);
-const { title, summary, date, draft } = post.data;
+const { title, summary, date, draft, cover, ogImage } = post.data;
+const minutes = post.data.readingTime ?? readingTime(post.body ?? '');
 ---
 <Base
   title={`${title} | Deon Levon Dmello`}
@@ -19,6 +21,7 @@ const { title, summary, date, draft } = post.data;
   ogTitle={title}
   ogUrl={new URL(`/posts/${post.id}.html`, Astro.site).href}
   ogType="article"
+  ogImage={ogImage}
   footer="all-posts"
 >
   <Fragment slot="head">
@@ -28,13 +31,16 @@ const { title, summary, date, draft } = post.data;
       article.prose h2{margin-top:40px}
       article.prose pre{margin-top:16px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow-x:auto;font:13px/1.6 var(--mono)}
       article.prose code{font-family:var(--mono);font-size:.92em}
+      .post-cover{margin-top:28px}
+      .post-cover img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px}
     </style>
   </Fragment>
   <Fragment slot="hero">
-    <p class="mono" style="margin-top:28px">{draft && 'DRAFT · '}{fullDate(date)} · {readingMinutes(post.body)} MIN READ</p>
+    <p class="mono" style="margin-top:28px">{draft && 'DRAFT · '}{fullDate(date)} · {minutes} MIN READ</p>
     <h1 style="font-size:clamp(30px,5vw,42px)">{title}</h1>
     <p class="tagline">{summary}</p>
   </Fragment>
+  {cover && <figure class="post-cover"><Image src={cover} alt="" widths={[760, 1520]} sizes="(max-width: 800px) 100vw, 720px" /></figure>}
   <article class="prose">
     <Content />
   </article>
