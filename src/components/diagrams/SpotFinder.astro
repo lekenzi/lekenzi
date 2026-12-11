@@ -1,0 +1,18 @@
+---
+// Architecture diagram for the SpotFinder case study. SVG copied verbatim from the old projects.html.
+---
+<svg class="d" viewBox="0 0 680 250" role="img" aria-label="SpotFinder architecture: browser pages rendered by a Flask app with auth, user and admin routes, storing users, lots, spots and reservations in SQLite">
+  <defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa0b4"/></marker></defs>
+  <rect class="box" x="20" y="40" width="160" height="56" rx="8"/><text x="100" y="64" text-anchor="middle">Browser</text><text class="s" x="100" y="82" text-anchor="middle">Jinja pages</text>
+  <rect class="acc" x="240" y="40" width="190" height="56" rx="8"/><text x="335" y="64" text-anchor="middle">Flask app</text><text class="s" x="335" y="82" text-anchor="middle">21 routes · Flask-Login</text>
+  <rect class="box" x="490" y="40" width="170" height="56" rx="8"/><text x="575" y="64" text-anchor="middle">SQLite</text><text class="s" x="575" y="82" text-anchor="middle">SQLAlchemy + migrations</text>
+  <rect class="box" x="40" y="160" width="170" height="56" rx="8"/><text x="125" y="184" text-anchor="middle">Auth</text><text class="s" x="125" y="202" text-anchor="middle">register · login</text>
+  <rect class="box" x="250" y="160" width="170" height="56" rx="8"/><text x="335" y="184" text-anchor="middle">Driver</text><text class="s" x="335" y="202" text-anchor="middle">search · book · history</text>
+  <rect class="box" x="460" y="160" width="200" height="56" rx="8"/><text x="560" y="184" text-anchor="middle">Admin</text><text class="s" x="560" y="202" text-anchor="middle">lots · users · charts</text>
+  <path class="ln" d="M180 68H237" marker-end="url(#pa)"/>
+  <path class="ln" d="M430 68H487" marker-end="url(#pa)"/>
+  <path class="ln" d="M335 96V128H125V157" marker-end="url(#pa)"/>
+  <path class="ln" d="M335 128V157" marker-end="url(#pa)"/>
+  <path class="ln" d="M335 128H560V157" marker-end="url(#pa)"/>
+  <text class="s" x="575" y="114" text-anchor="middle">4 tables</text>
+</svg>

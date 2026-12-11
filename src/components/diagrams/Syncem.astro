@@ -1,0 +1,23 @@
+---
+// Architecture diagram for the Syncem case study. SVG copied verbatim from the old projects.html.
+---
+<svg class="d" viewBox="0 0 680 330" role="img" aria-label="Sync'em project management module: Vue views call FastAPI endpoints that use PostgreSQL and six LangGraph agents on Groq; Celery jobs send reports and emails">
+  <defs><marker id="sa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa0b4"/></marker></defs>
+  <rect class="zone" x="8" y="18" width="444" height="304" rx="12"/><text class="s" x="20" y="34">my part</text>
+  <rect class="box" x="20" y="48" width="170" height="56" rx="8"/><text x="105" y="72" text-anchor="middle">PM views (Vue)</text><text class="s" x="105" y="90" text-anchor="middle">plans · reports</text>
+  <rect class="acc" x="240" y="48" width="200" height="56" rx="8"/><text x="340" y="72" text-anchor="middle">FastAPI PM endpoints</text><text class="s" x="340" y="90" text-anchor="middle">10 resource modules</text>
+  <rect class="box" x="490" y="48" width="170" height="56" rx="8"/><text x="575" y="72" text-anchor="middle">PostgreSQL</text><text class="s" x="575" y="90" text-anchor="middle">shared app database</text>
+  <rect class="acc" x="240" y="150" width="200" height="96" rx="8"/><text x="340" y="174" text-anchor="middle">6 LangGraph agents</text>
+  <text class="s" x="340" y="194" text-anchor="middle">requirements · roadmap</text><text class="s" x="340" y="210" text-anchor="middle">team · daily report</text><text class="s" x="340" y="226" text-anchor="middle">client email · reviews</text>
+  <rect class="box" x="490" y="170" width="170" height="56" rx="8"/><text x="575" y="194" text-anchor="middle">Groq</text><text class="s" x="575" y="212" text-anchor="middle">Llama 3.3 70B</text>
+  <rect class="box" x="20" y="170" width="170" height="56" rx="8"/><text x="105" y="194" text-anchor="middle">Celery + Redis</text><text class="s" x="105" y="212" text-anchor="middle">scheduled jobs</text>
+  <rect class="box" x="20" y="262" width="170" height="50" rx="8"/><text x="105" y="284" text-anchor="middle">Flower + MailHog</text><text class="s" x="105" y="300" text-anchor="middle">monitoring · email</text>
+  <path class="ln" d="M190 76H237" marker-end="url(#sa)"/>
+  <path class="ln" d="M440 76H487" marker-end="url(#sa)"/>
+  <path class="ln a" d="M340 104V147" marker-end="url(#sa)"/>
+  <path class="ln a" d="M440 198H487" marker-end="url(#sa)"/>
+  <path class="ln" d="M190 198H237" marker-end="url(#sa)"/>
+  <path class="ln" d="M105 226V259" marker-end="url(#sa)"/>
+  <path class="ln" d="M440 166H466V104" marker-end="url(#sa)"/>
+  <text class="s" x="472" y="140">fetch first</text>
+</svg>

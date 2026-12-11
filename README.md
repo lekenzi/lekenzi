@@ -24,3 +24,53 @@ Before Bayer, I was an AI Engineer at Tardid Technologies, working on LiDAR–ca
 | **Cloud & ops** | AWS (ECS Fargate, EC2, CloudWatch), Docker, CI/CD, Linux |
 
 ![](https://komarev.com/ghpvc/?username=lekenzi)
+
+<details>
+<summary><b>About this repo: the deondmello.me site</b></summary>
+
+This repo also holds the source of [deondmello.me](https://deondmello.me/), built with [Astro](https://astro.build) and deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`. Pull requests run `.github/workflows/ci.yml` (build + internal link check).
+
+### Run locally
+
+Needs Node 26 (see `.nvmrc`).
+
+```sh
+npm ci
+npm run dev          # http://localhost:4321, live reload
+npm run build        # type-check + build to dist/
+npm run preview      # serve dist/
+npm run check-links  # check internal links in dist/
+```
+
+### Layout
+
+- `src/pages/`: `index.astro`, `projects.astro`, `blog.astro`, and `posts/[slug].astro` for blog posts. Built as `/projects.html`, `/blog.html`, `/posts/<slug>.html`.
+- `src/layouts/Base.astro`: page shell, meta tags, fonts, header, footer, clock and fade-in script.
+- `src/components/`: `Header.astro` (the one header and tab bar on every page), `Section`, `Job`, `ProjectCard`, `CaseStudy`, `Diagram`, `Footer`, and `diagrams/` (one SVG per project).
+- `src/data/`: `experience.ts`, `projects.ts`, `skills.ts`, `education.ts`. Pages render from these.
+- `src/styles/global.css`: all styling.
+- `public/`: copied as-is: `CNAME`, favicon, OG image, résumé PDF, `cats.js` (home page only).
+
+### Add a project
+
+1. Add an entry to `src/data/projects.ts` (title, slug, kicker, lede, meta, problem, built, learned, next, links, summary, tags). Its position in `projects` sets the order on /projects.html; add its slug to `featuredOrder` to show it as a card on the home page.
+2. Add its diagram as `src/components/diagrams/<Name>.astro` (an inline `<svg class="d">`) and register it in the `diagrams` map in `src/components/CaseStudy.astro`.
+
+### Add a blog post
+
+Create `src/content/blog/<slug>.md`:
+
+```md
+---
+title: Why I run LLM agents in background jobs
+date: 2026-12-20
+summary: One sentence shown in the post list and under the title.
+draft: true
+---
+
+Write the post here. Use `##` for section headings and fenced code blocks for code.
+```
+
+It is served at `/posts/<slug>.html`. While `draft: true`, it is left out of the build and the list, but you can preview it with `npm run dev`. Set `draft: false` to publish. The list on /blog.html shows the newest first and falls back to the "on the way" box when there are no published posts.
+
+</details>

@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import CaseStudy from '../components/CaseStudy.astro';
+import { projects } from '../data/projects';
+---
+<Base
+  title="Projects | Deon Levon Dmello"
+  description="Case studies of projects by Deon Levon Dmello: AI agents, LangGraph pipelines, a GAN image colorizer and full-stack apps."
+  ogDescription="AI agents, LangGraph pipelines, a GAN image colorizer and full-stack apps, with the architecture behind each."
+  ogUrl="https://deondmello.me/projects.html"
+>
+  <Fragment slot="hero">
+    <h1>Things I've built</h1>
+    <p class="tagline">Four projects, from <b>LLM agents wired into real apps</b> to a <b>GAN that colours old photos</b>. Each one shows what I built, how it fits together, and what I'd do next.</p>
+    <div class="toc">
+      {projects.map(p => <a class="btn" href={`#${p.slug}`}>{p.title}</a>)}
+    </div>
+  </Fragment>
+
+  {projects.map(p => <CaseStudy project={p} />)}
+</Base>

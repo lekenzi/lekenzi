@@ -1,0 +1,22 @@
+---
+// Architecture diagram for the Colorization case study. SVG copied verbatim from the old projects.html.
+---
+<svg class="d" viewBox="0 0 680 296" role="img" aria-label="Colorization pipeline: grayscale L channel goes through a U-Net generator to predict ab colour channels; a PatchGAN compares predicted and real colours; loss is GAN plus 100 times L1">
+  <defs><marker id="ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa0b4"/></marker></defs>
+  <rect class="box" x="15" y="50" width="130" height="56" rx="8"/><text x="80" y="74" text-anchor="middle">Grayscale L</text><text class="s" x="80" y="92" text-anchor="middle">1 × 256 × 256</text>
+  <rect class="acc" x="185" y="50" width="140" height="56" rx="8"/><text x="255" y="74" text-anchor="middle">U-Net generator</text><text class="s" x="255" y="92" text-anchor="middle">8 levels · skips</text>
+  <rect class="box" x="365" y="50" width="130" height="56" rx="8"/><text x="430" y="74" text-anchor="middle">Predicted ab</text><text class="s" x="430" y="92" text-anchor="middle">2 × 256 × 256</text>
+  <rect class="box" x="535" y="50" width="130" height="56" rx="8"/><text x="600" y="74" text-anchor="middle">Colour photo</text><text class="s" x="600" y="92" text-anchor="middle">full resolution</text>
+  <rect class="box" x="185" y="180" width="140" height="56" rx="8"/><text x="255" y="204" text-anchor="middle">Real ab</text><text class="s" x="255" y="222" text-anchor="middle">from the original</text>
+  <rect class="acc" x="365" y="180" width="130" height="56" rx="8"/><text x="430" y="204" text-anchor="middle">PatchGAN</text><text class="s" x="430" y="222" text-anchor="middle">30 × 30 real/fake</text>
+  <rect class="box" x="535" y="180" width="130" height="56" rx="8"/><text x="600" y="204" text-anchor="middle">Loss</text><text class="s" x="600" y="222" text-anchor="middle">GAN + 100 × L1</text>
+  <path class="ln" d="M145 78H182" marker-end="url(#ca)"/>
+  <path class="ln a" d="M325 78H362" marker-end="url(#ca)"/>
+  <path class="ln" d="M495 78H532" marker-end="url(#ca)"/>
+  <path class="ln a" d="M430 106V177" marker-end="url(#ca)"/>
+  <path class="ln" d="M325 208H362" marker-end="url(#ca)"/>
+  <path class="ln" d="M495 208H532" marker-end="url(#ca)"/>
+  <text class="s" x="440" y="146">judge each patch</text>
+          <path class="ln" d="M80 106V262H600V239" marker-end="url(#ca)"/>
+  <text class="s" x="340" y="280" text-anchor="middle">L also feeds the discriminator and the final image</text>
+</svg>
