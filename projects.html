@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projects | Deon Levon Dmello</title>
+<meta name="description" content="Case studies of projects by Deon Levon Dmello: AI agents, LangGraph pipelines, a GAN image colorizer and full-stack apps.">
+<meta property="og:title" content="Projects | Deon Levon Dmello">
+<meta property="og:description" content="AI agents, LangGraph pipelines, a GAN image colorizer and full-stack apps, with the architecture behind each.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://deondmello.me/projects.html">
+<meta property="og:image" content="https://deondmello.me/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="top mono"><span><span class="dot"></span>Projects</span><span id="clock">Bengaluru</span></div>
+    <nav class="nav"><a href="./">Home</a><a href="projects.html" class="on">Projects</a><a href="Deon_Dmello_Resume.pdf">Résumé</a></nav>
+    <h1>Things I've built</h1>
+    <p class="tagline">Four projects, from <b>LLM agents wired into real apps</b> to a <b>GAN that colours old photos</b>. Each one shows what I built, how it fits together, and what I'd do next.</p>
+    <div class="toc">
+      <a class="btn" href="#quiznexus">QuizNexus</a>
+      <a class="btn" href="#syncem">Sync'em</a>
+      <a class="btn" href="#colorization">Image Colorization</a>
+      <a class="btn" href="#spotfinder">SpotFinder</a>
+    </div>
+  </header>
+
+  <!-- QuizNexus -->
+  <article class="case reveal" id="quiznexus">
+    <div class="kicker">AI advisor · Full stack · 2025</div>
+    <h3>QuizNexus</h3>
+    <p class="lede">A quiz platform with admin and student portals, background jobs, and a LangGraph agent that reads each student's results and tells them what to study next.</p>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Solo, end to end</dd></div>
+      <div><dt>When</dt><dd>May – Jul 2025, agent added Nov 2025</dd></div>
+      <div><dt>Context</dt><dd>IIT Madras, Modern App Dev II</dd></div>
+      <div><dt>Stack</dt><dd>Flask, Vue 3, Celery, Redis, LangGraph</dd></div>
+    </dl>
+
+    <h4>The problem</h4>
+    <p>Quiz apps show students a score and stop there. A student who keeps failing one chapter gets no nudge, and admins have no easy way to see who is falling behind.</p>
+
+    <h4>What I built</h4>
+    <ul>
+      <li>A <b>Flask REST API</b> with JWT auth and separate admin and student roles, on 8 SQLAlchemy models: users, subjects, chapters, quizzes, questions, responses, scores and preferences.</li>
+      <li>A <b>Vue 3 single-page app</b> with Vue Router, Vuex and Chart.js dashboards for scores and progress, plus admin screens to manage subjects, chapters and timed quizzes.</li>
+      <li><b>Celery and Redis background jobs</b> on a beat schedule: scoring quizzes once they close, daily reminders, a monthly report on the 1st at 09:00, and CSV exports on demand.</li>
+      <li>An <b>AI student advisor</b> built as a five-step LangGraph pipeline on Groq (Llama 3.1 70B): analyse performance → find weak topics → write study suggestions → add a motivational note → compile the report that goes into reminders and monthly emails.</li>
+      <li>CI on GitHub Actions that formats the backend with Black and isort on every push.</li>
+    </ul>
+
+    <figure class="diagram">
+      <svg class="d" viewBox="0 0 680 330" role="img" aria-label="QuizNexus architecture: Vue app calls a Flask API backed by SQLite; Celery jobs via Redis send emails and run the LangGraph advisor on Groq">
+        <defs><marker id="qa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa0b4"/></marker></defs>
+        <rect class="box" x="20" y="40" width="150" height="56" rx="8"/><text x="95" y="64" text-anchor="middle">Vue 3 SPA</text><text class="s" x="95" y="82" text-anchor="middle">student + admin</text>
+        <rect class="acc" x="225" y="40" width="200" height="56" rx="8"/><text x="325" y="64" text-anchor="middle">Flask REST API</text><text class="s" x="325" y="82" text-anchor="middle">JWT · roles · caching</text>
+        <rect class="box" x="480" y="40" width="180" height="56" rx="8"/><text x="570" y="64" text-anchor="middle">SQLite</text><text class="s" x="570" y="82" text-anchor="middle">8 SQLAlchemy models</text>
+        <rect class="box" x="20" y="170" width="150" height="56" rx="8"/><text x="95" y="194" text-anchor="middle">Redis</text><text class="s" x="95" y="212" text-anchor="middle">broker + cache</text>
+        <rect class="box" x="225" y="170" width="200" height="56" rx="8"/><text x="325" y="194" text-anchor="middle">Celery worker + beat</text><text class="s" x="325" y="212" text-anchor="middle">scoring · emails · reports</text>
+        <rect class="acc" x="480" y="170" width="180" height="56" rx="8"/><text x="570" y="194" text-anchor="middle">LangGraph advisor</text><text class="s" x="570" y="212" text-anchor="middle">5-step pipeline</text>
+        <rect class="box" x="225" y="262" width="200" height="50" rx="8"/><text x="325" y="284" text-anchor="middle">Email (MailHog)</text><text class="s" x="325" y="300" text-anchor="middle">daily + monthly</text>
+        <rect class="box" x="480" y="262" width="180" height="50" rx="8"/><text x="570" y="284" text-anchor="middle">Groq</text><text class="s" x="570" y="300" text-anchor="middle">Llama 3.1 70B</text>
+        <path class="ln" d="M170 68H222" marker-end="url(#qa)"/>
+        <path class="ln" d="M425 68H477" marker-end="url(#qa)"/>
+        <path class="ln" d="M325 96V130H95V167" marker-end="url(#qa)"/>
+        <text class="s" x="210" y="124">enqueue jobs</text>
+        <path class="ln" d="M170 198H222" marker-end="url(#qa)"/>
+        <path class="ln a" d="M425 198H477" marker-end="url(#qa)"/>
+        <path class="ln" d="M325 226V259" marker-end="url(#qa)"/>
+        <path class="ln a" d="M570 226V259" marker-end="url(#qa)"/>
+        <path class="ln" d="M425 182H450V96" marker-end="url(#qa)"/>
+        <text class="s" x="456" y="140">reads scores</text>
+      </svg>
+      <figcaption>How the pieces talk to each other. The advisor runs inside the background jobs, so students get advice in their reminders without waiting on an LLM call.</figcaption>
+    </figure>
+
+    <h4>What I learned</h4>
+    <p>Putting the agent inside scheduled jobs instead of the request path kept the app fast and made the LLM's slowness and occasional failures invisible to students. That's the same pattern I now use for agents in production.</p>
+
+    <h4>What I'd do next</h4>
+    <p>Add an evaluation set for the advisor's suggestions, so a prompt or model change can be checked before it ships.</p>
+
+    <div class="links"><a class="btn primary" href="https://github.com/lekenzi/QuizNexus">Code on GitHub ↗</a></div>
+  </article>
+
+  <!-- Sync'em -->
+  <article class="case reveal" id="syncem">
+    <div class="kicker">Team project · AI agents · 2025</div>
+    <h3>Sync'em</h3>
+    <p class="lede">A workforce and project management platform built by a team for IIT Madras. I owned the project manager's side of it: the module, its six LangGraph agents, and the background jobs behind them.</p>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Project management module owner</dd></div>
+      <div><dt>When</dt><dd>Sep – Dec 2025</dd></div>
+      <div><dt>Context</dt><dd>IIT Madras, Software Engineering, Agile team</dd></div>
+      <div><dt>Stack</dt><dd>FastAPI, Vue, PostgreSQL, LangGraph, Celery</dd></div>
+    </dl>
+
+    <h4>The problem</h4>
+    <p>Project managers spend hours on work that's mostly reading and summarising: turning client requirements into a plan, picking who should work on what, and writing daily reports and client updates.</p>
+
+    <h4>What I built</h4>
+    <ul>
+      <li>The <b>project management module</b> end to end: Vue views and the FastAPI endpoints for clients, projects, requirements, roadmaps, team allocation, daily reports, employee reports and client emails.</li>
+      <li><b>Six LangGraph agents</b> on Groq (Llama 3.3 70B), each a small graph that pulls the data it needs from the database first, then asks the model:
+        requirements analysis, roadmap and milestones, team allocation, a daily progress report, a client progress email, and an employee performance report.</li>
+      <li><b>Background jobs</b> with Celery and Redis for scheduled reports and emails, monitored in Flower, with MailHog catching every email in development.</li>
+      <li>Shared the platform with teammates who built the Admin, HR and Employee portals.</li>
+    </ul>
+
+    <figure class="diagram">
+      <svg class="d" viewBox="0 0 680 330" role="img" aria-label="Sync'em project management module: Vue views call FastAPI endpoints that use PostgreSQL and six LangGraph agents on Groq; Celery jobs send reports and emails">
+        <defs><marker id="sa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa0b4"/></marker></defs>
+        <rect class="zone" x="8" y="18" width="444" height="304" rx="12"/><text class="s" x="20" y="34">my part</text>
+        <rect class="box" x="20" y="48" width="170" height="56" rx="8"/><text x="105" y="72" text-anchor="middle">PM views (Vue)</text><text class="s" x="105" y="90" text-anchor="middle">plans · reports</text>
+        <rect class="acc" x="240" y="48" width="200" height="56" rx="8"/><text x="340" y="72" text-anchor="middle">FastAPI PM endpoints</text><text class="s" x="340" y="90" text-anchor="middle">10 resource modules</text>
+        <rect class="box" x="490" y="48" width="170" height="56" rx="8"/><text x="575" y="72" text-anchor="middle">PostgreSQL</text><text class="s" x="575" y="90" text-anchor="middle">shared app database</text>
+        <rect class="acc" x="240" y="150" width="200" height="96" rx="8"/><text x="340" y="174" text-anchor="middle">6 LangGraph agents</text>
+        <text class="s" x="340" y="194" text-anchor="middle">requirements · roadmap</text><text class="s" x="340" y="210" text-anchor="middle">team · daily report</text><text class="s" x="340" y="226" text-anchor="middle">client email · reviews</text>
+        <rect class="box" x="490" y="170" width="170" height="56" rx="8"/><text x="575" y="194" text-anchor="middle">Groq</text><text class="s" x="575" y="212" text-anchor="middle">Llama 3.3 70B</text>
+        <rect class="box" x="20" y="170" width="170" height="56" rx="8"/><text x="105" y="194" text-anchor="middle">Celery + Redis</text><text class="s" x="105" y="212" text-anchor="middle">scheduled jobs</text>
+        <rect class="box" x="20" y="262" width="170" height="50" rx="8"/><text x="105" y="284" text-anchor="middle">Flower + MailHog</text><text class="s" x="105" y="300" text-anchor="middle">monitoring · email</text>
+        <path class="ln" d="M190 76H237" marker-end="url(#sa)"/>
+        <path class="ln" d="M440 76H487" marker-end="url(#sa)"/>
+        <path class="ln a" d="M340 104V147" marker-end="url(#sa)"/>
+        <path class="ln a" d="M440 198H487" marker-end="url(#sa)"/>
+        <path class="ln" d="M190 198H237" marker-end="url(#sa)"/>
+        <path class="ln" d="M105 226V259" marker-end="url(#sa)"/>
+        <path class="ln" d="M440 166H466V104" marker-end="url(#sa)"/>
+        <text class="s" x="472" y="140">fetch first</text>
+      </svg>
+      <figcaption>The dashed box is the part I owned. Every agent reads the facts from the database before it calls the model, so its output is grounded in real project data.</figcaption>
+    </figure>
+
+    <h4>What I learned</h4>
+    <p>Working in a team with sprints and code review, and keeping six agents consistent: same shape of graph, data fetched before generation, and outputs a person can check.</p>
+
+    <div class="links"><a class="btn primary" href="https://github.com/21f3002473/soft-engg-project-sep-2025-se-SEP-25">Team repo on GitHub ↗</a></div>
+  </article>
+
+  <!-- Image Colorization -->
+  <article class="case reveal" id="colorization">
+    <div class="kicker">Deep learning · Final-year project · 2024</div>
+    <h3>Image Colorization</h3>
+    <p class="lede">A GAN that adds colour to black-and-white photos, aimed at historical images. My final-year project at REVA University, later rebuilt as an installable Python tool.</p>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Model and code</dd></div>
+      <div><dt>When</dt><dd>Apr – May 2024</dd></div>
+      <div><dt>Context</dt><dd>REVA University, B.Tech final year</dd></div>
+      <div><dt>Stack</dt><dd>PyTorch, U-Net, PatchGAN, scikit-image</dd></div>
+    </dl>
+
+    <div class="stats">
+      <div><b>54.4M</b><span>generator parameters</span></div>
+      <div><b>70×70</b><span>patch the discriminator judges</span></div>
+      <div><b>10k</b><span>COCO images, 8k train / 2k val</span></div>
+      <div><b>v0.1.0</b><span>released weights</span></div>
+    </div>
+
+    <h4>How it works</h4>
+    <p>The photo is converted to Lab colour space. The lightness channel L is already the grayscale image, so the network only has to predict the two colour channels, a and b. A U-Net generator paints them in, and a PatchGAN discriminator judges each 70×70 patch of the result for whether its colours look real for that grayscale image.</p>
+    <p>Training mixes two signals: an L1 loss keeps colours close to the original, and the adversarial loss pushes them away from a safe, washed-out brown. The L1 term is weighted 100×, following pix2pix.</p>
+
+    <figure class="diagram">
+      <svg class="d" viewBox="0 0 680 296" role="img" aria-label="Colorization pipeline: grayscale L channel goes through a U-Net generator to predict ab colour channels; a PatchGAN compares predicted and real colours; loss is GAN plus 100 times L1">
+        <defs><marker id="ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa0b4"/></marker></defs>
+        <rect class="box" x="15" y="50" width="130" height="56" rx="8"/><text x="80" y="74" text-anchor="middle">Grayscale L</text><text class="s" x="80" y="92" text-anchor="middle">1 × 256 × 256</text>
+        <rect class="acc" x="185" y="50" width="140" height="56" rx="8"/><text x="255" y="74" text-anchor="middle">U-Net generator</text><text class="s" x="255" y="92" text-anchor="middle">8 levels · skips</text>
+        <rect class="box" x="365" y="50" width="130" height="56" rx="8"/><text x="430" y="74" text-anchor="middle">Predicted ab</text><text class="s" x="430" y="92" text-anchor="middle">2 × 256 × 256</text>
+        <rect class="box" x="535" y="50" width="130" height="56" rx="8"/><text x="600" y="74" text-anchor="middle">Colour photo</text><text class="s" x="600" y="92" text-anchor="middle">full resolution</text>
+        <rect class="box" x="185" y="180" width="140" height="56" rx="8"/><text x="255" y="204" text-anchor="middle">Real ab</text><text class="s" x="255" y="222" text-anchor="middle">from the original</text>
+        <rect class="acc" x="365" y="180" width="130" height="56" rx="8"/><text x="430" y="204" text-anchor="middle">PatchGAN</text><text class="s" x="430" y="222" text-anchor="middle">30 × 30 real/fake</text>
+        <rect class="box" x="535" y="180" width="130" height="56" rx="8"/><text x="600" y="204" text-anchor="middle">Loss</text><text class="s" x="600" y="222" text-anchor="middle">GAN + 100 × L1</text>
+        <path class="ln" d="M145 78H182" marker-end="url(#ca)"/>
+        <path class="ln a" d="M325 78H362" marker-end="url(#ca)"/>
+        <path class="ln" d="M495 78H532" marker-end="url(#ca)"/>
+        <path class="ln a" d="M430 106V177" marker-end="url(#ca)"/>
+        <path class="ln" d="M325 208H362" marker-end="url(#ca)"/>
+        <path class="ln" d="M495 208H532" marker-end="url(#ca)"/>
+        <text class="s" x="440" y="146">judge each patch</text>
+                <path class="ln" d="M80 106V262H600V239" marker-end="url(#ca)"/>
+        <text class="s" x="340" y="280" text-anchor="middle">L also feeds the discriminator and the final image</text>
+      </svg>
+      <figcaption>Training setup. At inference only the top row runs: the 256×256 colour prediction is upsampled onto the full-size lightness channel, so the output keeps the original's size and sharpness.</figcaption>
+    </figure>
+
+    <h4>What I built</h4>
+    <ul>
+      <li>Started from a <b>TensorFlow version</b> of Zhang et al.'s colorization CNN trained with plain MSE, which gave flat, brownish colours. Rebuilt it in <b>PyTorch as a pix2pix-style conditional GAN</b>.</li>
+      <li>Packaged it as an <b>installable tool</b> with two commands, <code>colorize-train</code> and <code>colorize</code>, that runs on Apple Silicon, CUDA or CPU.</li>
+      <li>Full-resolution output, shape and smoke tests, CI with linting, and pretrained weights on a GitHub release.</li>
+      <li>A design write-up that compares the code with the pix2pix paper and lists its limits honestly.</li>
+    </ul>
+
+    <h4>What I'd do next</h4>
+    <p>Measure it. Add PSNR, SSIM and a colourfulness score on the validation set, then try a pretrained encoder, which should fix the muted colours on rare objects.</p>
+
+    <div class="links"><a class="btn primary" href="https://github.com/lekenzi/ImageColorization">Code on GitHub ↗</a><a class="btn" href="https://github.com/lekenzi/ImageColorization/blob/main/docs/MODEL.md">Model write-up ↗</a></div>
+  </article>
+
+  <!-- SpotFinder -->
+  <article class="case reveal" id="spotfinder">
+    <div class="kicker">Full stack · 2025</div>
+    <h3>SpotFinder</h3>
+    <p class="lede">A parking booking app: drivers find a lot, book a spot and see their history; admins run the lots and watch revenue and occupancy.</p>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Solo, end to end</dd></div>
+      <div><dt>When</dt><dd>May – Jul 2025</dd></div>
+      <div><dt>Context</dt><dd>IIT Madras, Modern App Dev I</dd></div>
+      <div><dt>Stack</dt><dd>Flask, Jinja, SQLAlchemy, Chart.js</dd></div>
+    </dl>
+
+    <h4>What I built</h4>
+    <ul>
+      <li><b>Drivers</b> search lots by location, book a spot with their vehicle details, release it when they leave, and see active and past reservations with costs.</li>
+      <li><b>Admins</b> add and edit lots and spots, manage users, track every reservation, and see revenue and occupancy charts.</li>
+      <li>A server-rendered <b>Flask</b> app with 21 routes split into auth, user and admin, <b>SQLite</b> through SQLAlchemy with migrations, and Flask-Login sessions with hashed passwords.</li>
+    </ul>
+
+    <figure class="diagram">
+      <svg class="d" viewBox="0 0 680 250" role="img" aria-label="SpotFinder architecture: browser pages rendered by a Flask app with auth, user and admin routes, storing users, lots, spots and reservations in SQLite">
+        <defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa0b4"/></marker></defs>
+        <rect class="box" x="20" y="40" width="160" height="56" rx="8"/><text x="100" y="64" text-anchor="middle">Browser</text><text class="s" x="100" y="82" text-anchor="middle">Jinja pages</text>
+        <rect class="acc" x="240" y="40" width="190" height="56" rx="8"/><text x="335" y="64" text-anchor="middle">Flask app</text><text class="s" x="335" y="82" text-anchor="middle">21 routes · Flask-Login</text>
+        <rect class="box" x="490" y="40" width="170" height="56" rx="8"/><text x="575" y="64" text-anchor="middle">SQLite</text><text class="s" x="575" y="82" text-anchor="middle">SQLAlchemy + migrations</text>
+        <rect class="box" x="40" y="160" width="170" height="56" rx="8"/><text x="125" y="184" text-anchor="middle">Auth</text><text class="s" x="125" y="202" text-anchor="middle">register · login</text>
+        <rect class="box" x="250" y="160" width="170" height="56" rx="8"/><text x="335" y="184" text-anchor="middle">Driver</text><text class="s" x="335" y="202" text-anchor="middle">search · book · history</text>
+        <rect class="box" x="460" y="160" width="200" height="56" rx="8"/><text x="560" y="184" text-anchor="middle">Admin</text><text class="s" x="560" y="202" text-anchor="middle">lots · users · charts</text>
+        <path class="ln" d="M180 68H237" marker-end="url(#pa)"/>
+        <path class="ln" d="M430 68H487" marker-end="url(#pa)"/>
+        <path class="ln" d="M335 96V128H125V157" marker-end="url(#pa)"/>
+        <path class="ln" d="M335 128V157" marker-end="url(#pa)"/>
+        <path class="ln" d="M335 128H560V157" marker-end="url(#pa)"/>
+        <text class="s" x="575" y="114" text-anchor="middle">4 tables</text>
+      </svg>
+      <figcaption>Three route groups share one app and four tables.</figcaption>
+    </figure>
+
+    <div class="links"><a class="btn primary" href="https://github.com/lekenzi/Vehicle_Parking">Code on GitHub ↗</a></div>
+  </article>
+
+  <footer class="mono">
+    <a href="./">← Back to home</a>
+    <a href="mailto:deondmello@gmail.com">deondmello@gmail.com ↗</a>
+  </footer>
+  <span id="yr" hidden></span>
+</main>
+<script src="script.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>
