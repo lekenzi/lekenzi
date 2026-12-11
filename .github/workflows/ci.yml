@@ -2,6 +2,7 @@ name: CI
 
 on:
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -20,11 +21,23 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - name: Validate content (check only, changes nothing)
+        run: npm run process:check
       - run: npm run build
       - name: Required files are in the build
         run: |
-          for f in index.html projects.html blog.html CNAME Deon_Dmello_Resume.pdf favicon.svg og-image.png cats.js; do
+          for f in index.html projects.html blog.html rss.xml sitemap-index.xml CNAME Deon_Dmello_Resume.pdf favicon.svg og-image.png cats.js; do
             test -f "dist/$f" || { echo "::error::dist/$f is missing"; exit 1; }
           done
-      - name: Check internal links
-        run: npm run check-links
+          ls dist/projects/*.html >/dev/null || { echo "::error::no project pages"; exit 1; }
+          if find dist -ipath '*keystatic*' | grep -q . || grep -rqi keystatic dist; then
+            echo "::error::Keystatic leaked into the production build"; exit 1
+          fi
+      - name: Check internal links (offline)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --offline --no-progress --include-fragments
+            --root-dir "${{ github.workspace }}/dist"
+            'dist/**/*.html'
+          fail: true
