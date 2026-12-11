@@ -7,7 +7,7 @@
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/(index)?$/, '') || '/';
 const active =
   path === '/' ? 'home'
-  : path === '/projects' ? 'projects'
+  : path === '/projects' || path.startsWith('/projects/') ? 'projects'
   : path === '/blog' || path.startsWith('/posts/') ? 'blog'
   : '';
 

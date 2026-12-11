@@ -14,6 +14,8 @@ interface Props {
   /** Absolute URL for og:url; omitted when not given */
   ogUrl?: string;
   ogType?: 'website' | 'article';
+  /** Site-relative or absolute URL of the 1200×630 share image */
+  ogImage?: string;
   /** Which footer link to show on the left (see Footer.astro) */
   footer?: 'home' | 'back-home' | 'all-posts';
 }
@@ -25,8 +27,10 @@ const {
   ogTitle = title,
   ogUrl,
   ogType = 'website',
+  ogImage = '/og-image.png',
   footer = 'back-home',
 } = Astro.props;
+const ogImageUrl = new URL(ogImage, Astro.site).href;
 ---
 <!doctype html>
 <html lang="en">
@@ -39,12 +43,13 @@ const {
 <meta property="og:description" content={ogDescription}>
 <meta property="og:type" content={ogType}>
 {ogUrl && <meta property="og:url" content={ogUrl}>}
-<meta property="og:image" content="https://deondmello.me/og-image.png">
+<meta property="og:image" content={ogImageUrl}>
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<script is:inline>document.documentElement.classList.add('js')</script>
+<!-- .js hides .reveal sections until the site script fades them in; if that script never runs, show everything. -->
+<script is:inline>document.documentElement.classList.add('js');window.__revealFallback=setTimeout(function(){document.documentElement.classList.remove('js')},4000)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
@@ -60,18 +65,7 @@ const {
 
   <Footer variant={footer} />
 </main>
-<!-- Inline so it can never fail to load and leave .reveal sections hidden. -->
-<script is:inline>
-(() => {
-  const yr = document.getElementById('yr');
-  if (yr) yr.textContent = new Date().getFullYear();
-  const c = document.getElementById('clock');
-  const tick = () => c.textContent = 'Bengaluru · ' + new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:false}) + ' IST';
-  tick(); setInterval(tick, 30000);
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-})();
-</script>
+<script>import '../scripts/site';</script>
 <slot name="scripts" />
 </body>
 </html>
