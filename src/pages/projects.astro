@@ -1,7 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
-import CaseStudy from '../components/CaseStudy.astro';
-import { projects } from '../data/projects';
+import ProjectTile from '../components/ProjectTile.astro';
+import { getProjects } from '../lib/projects';
+import '../styles/projects.css';
+
+const projects = await getProjects();
+const tags = [...new Set(projects.flatMap(p => p.data.tags))];
+// Old links (résumé, LinkedIn, Naukri) point at the case-study anchors that used to be on this page.
+const redirects = Object.fromEntries(projects.map(p => [p.data.slug, `/projects/${p.data.slug}.html`]));
+redirects.colorization = '/projects/image-colorization.html';
 ---
 <Base
   title="Projects | Deon Levon Dmello"
@@ -9,13 +16,39 @@ import { projects } from '../data/projects';
   ogDescription="AI agents, LangGraph pipelines, a GAN image colorizer and full-stack apps, with the architecture behind each."
   ogUrl="https://deondmello.me/projects.html"
 >
+  <script slot="head" is:inline define:vars={{ redirects }}>
+    var to = redirects[location.hash.slice(1)];
+    if (to) location.replace(to);
+  </script>
+
   <Fragment slot="hero">
     <h1>Things I've built</h1>
     <p class="tagline">Four projects, from <b>LLM agents wired into real apps</b> to a <b>GAN that colours old photos</b>. Each one shows what I built, how it fits together, and what I'd do next.</p>
-    <div class="toc">
-      {projects.map(p => <a class="btn" href={`#${p.slug}`}>{p.title}</a>)}
+    <div class="toc filters" role="group" aria-label="Filter projects by tag" hidden>
+      <button type="button" class="btn" data-tag="" aria-pressed="true">All</button>
+      {tags.map(t => <button type="button" class="btn" data-tag={t} aria-pressed="false">{t}</button>)}
     </div>
   </Fragment>
 
-  {projects.map(p => <CaseStudy project={p} />)}
+  <section class="tiles">
+    <div class="grid">
+      {projects.map(p => <ProjectTile project={p} />)}
+    </div>
+  </section>
+
+  <script>
+    // Tag filter chips. Without JS the chips stay hidden and every card shows.
+    const bar = document.querySelector<HTMLElement>('.filters');
+    if (bar) {
+      const tiles = [...document.querySelectorAll<HTMLElement>('.tile')];
+      bar.hidden = false;
+      bar.addEventListener('click', e => {
+        const btn = (e.target as HTMLElement).closest('button');
+        if (!btn) return;
+        const tag = btn.dataset.tag ?? '';
+        bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        tiles.forEach(t => { t.hidden = !!tag && !(t.dataset.tags ?? '').split('|').includes(tag); });
+      });
+    }
+  </script>
 </Base>

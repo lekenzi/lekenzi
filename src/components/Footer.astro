@@ -1,7 +1,7 @@
 ---
 interface Props {
-  /** home: © year · back-home: "← Back to home" · all-posts: "← All posts" */
-  variant: 'home' | 'back-home' | 'all-posts';
+  /** home: © year · back-home: "← Back to home" · all-posts: "← All posts" · all-projects: "← All projects" */
+  variant: 'home' | 'back-home' | 'all-posts' | 'all-projects';
 }
 const { variant } = Astro.props;
 ---
@@ -9,5 +9,6 @@ const { variant } = Astro.props;
   {variant === 'home' && <span>© <span id="yr"></span> Deon Levon Dmello</span>}
   {variant === 'back-home' && <a href="/">← Back to home</a>}
   {variant === 'all-posts' && <a href="/blog.html">← All posts</a>}
+  {variant === 'all-projects' && <a href="/projects.html">← All projects</a>}
   <a href="mailto:deondmello@gmail.com">deondmello@gmail.com ↗</a>
 </footer>

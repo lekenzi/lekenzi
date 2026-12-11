@@ -1,0 +1,86 @@
+---
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Diagram from '../../components/Diagram.astro';
+import { diagrams } from '../../components/diagrams';
+import { getProjects, projectUrl, type ProjectEntry } from '../../lib/projects';
+import { inlineMd } from '../../lib/inline-md';
+import '../../styles/projects.css';
+
+export async function getStaticPaths() {
+  const all = await getProjects();
+  return all.map((project, i) => ({
+    params: { slug: project.data.slug },
+    props: { project, prev: all[i - 1], next: all[i + 1] },
+  }));
+}
+
+interface Props { project: ProjectEntry; prev?: ProjectEntry; next?: ProjectEntry }
+const { project, prev, next } = Astro.props;
+const p = project.data;
+const { Content } = await render(project);
+const Svg = p.diagram ? diagrams[p.diagram] : undefined;
+const links = [...(p.demoUrl ? [{ label: 'Live demo ↗', url: p.demoUrl, primary: false }] : []), ...p.links];
+---
+<Base
+  title={`${p.title} | Deon Levon Dmello`}
+  description={p.lede}
+  ogUrl={new URL(projectUrl(project), Astro.site).href}
+  ogImage={p.ogImage}
+  footer="all-projects"
+>
+  <Fragment slot="hero">
+    <div class="project-kicker">{p.kicker}</div>
+    <h1>{p.title}</h1>
+    <p class="tagline">{p.lede}</p>
+  </Fragment>
+
+  <article class="case detail">
+    {p.cover && <figure class="cover"><Image src={p.cover} alt="" widths={[760, 1520]} sizes="(max-width: 800px) 100vw, 720px" /></figure>}
+
+    <dl class="meta">
+      <div><dt>Role</dt><dd>{p.meta.role}</dd></div>
+      <div><dt>When</dt><dd>{p.meta.when}</dd></div>
+      <div><dt>Context</dt><dd>{p.meta.context}</dd></div>
+      <div><dt>Stack</dt><dd>{p.meta.stack}</dd></div>
+    </dl>
+
+    {p.stats && p.stats.length > 0 && (
+      <div class="stats">{p.stats.map(s => <div><b>{s.value}</b><span>{s.label}</span></div>)}</div>
+    )}
+
+    {p.problem && <Fragment><h4>The problem</h4><p set:html={inlineMd(p.problem)} /></Fragment>}
+
+    {p.body && <Content />}
+    {p.body && Svg && <Diagram caption={p.diagramCaption ?? ''}><Svg /></Diagram>}
+
+    <h4>What I built</h4>
+    <ul>{p.built.map(b => <li set:html={inlineMd(b)} />)}</ul>
+
+    {!p.body && Svg && <Diagram caption={p.diagramCaption ?? ''}><Svg /></Diagram>}
+
+    {p.gallery && p.gallery.length > 0 && (
+      <div class="gallery">
+        {p.gallery.map(g => (
+          <figure>
+            <Image src={g.image} alt={g.caption ?? ''} widths={[400, 800]} sizes="(max-width: 560px) 100vw, 360px" />
+            {g.caption && <figcaption>{g.caption}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    )}
+
+    {p.learned && <Fragment><h4>What I learned</h4><p set:html={inlineMd(p.learned)} /></Fragment>}
+    {p.next && <Fragment><h4>What I'd do next</h4><p set:html={inlineMd(p.next)} /></Fragment>}
+
+    <div class="links">{links.map(l => <a class={l.primary ? 'btn primary' : 'btn'} href={l.url}>{l.label}</a>)}</div>
+  </article>
+
+  {(prev || next) && (
+    <nav class="pager" aria-label="More projects">
+      {prev && <a class="prev" href={projectUrl(prev)}><span>← Previous</span><b>{prev.data.title}</b></a>}
+      {next && <a class="next" href={projectUrl(next)}><span>Next →</span><b>{next.data.title}</b></a>}
+    </nav>
+  )}
+</Base>

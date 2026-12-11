@@ -1,0 +1,20 @@
+---
+/** A card on /projects.html: thumbnail (cover, or a scaled-down diagram), kicker, title, lede, tags, period. */
+import { Image } from 'astro:assets';
+import { diagrams } from './diagrams';
+import { projectUrl, type ProjectEntry } from '../lib/projects';
+interface Props { project: ProjectEntry }
+const { project } = Astro.props;
+const p = project.data;
+const Svg = p.diagram ? diagrams[p.diagram] : undefined;
+---
+<a class="card tile" href={projectUrl(project)} data-tags={p.tags.join('|')}>
+  <div class="thumb" aria-hidden="true">
+    {p.cover ? <Image src={p.cover} alt="" widths={[400, 800]} sizes="(max-width: 700px) 100vw, 360px" /> : Svg && <Svg />}
+  </div>
+  <div class="kicker">{p.kicker}</div>
+  <h3>{p.title}</h3>
+  <p>{p.lede}</p>
+  <div class="tags">{p.tags.slice(0, 4).map(t => <span>{t}</span>)}</div>
+  <div class="period mono">{p.period}</div>
+</a>

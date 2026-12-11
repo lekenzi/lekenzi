@@ -4,9 +4,11 @@ import Section from '../components/Section.astro';
 import Job from '../components/Job.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { experience } from '../data/experience';
-import { featured } from '../data/projects';
+import { getProjects } from '../lib/projects';
 import { skills } from '../data/skills';
 import { education } from '../data/education';
+
+const featured = (await getProjects()).filter(p => p.data.featured);
 ---
 <Base
   title="Deon Levon Dmello | AI Engineer"
@@ -39,6 +41,7 @@ import { education } from '../data/education';
       {featured.map(p => <ProjectCard project={p} />)}
     </div>
     <a class="more" href="/projects.html">Read the full case studies, with architecture diagrams →</a>
+    <br><a class="more" href="/projects.html">See all projects →</a>
   </Section>
 
   <Section title="Skills">

@@ -1,15 +1,20 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
-import { z } from 'astro/zod';
+import { makeBlogSchema, makeProjectSchema } from './content/schemas';
+import { projectsLoader } from './content/projects-loader';
 
 const blog = defineCollection({
   loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
-  schema: z.object({
-    title: z.string(),
-    date: z.coerce.date(),
-    summary: z.string(),
-    draft: z.boolean().default(false),
-  }),
+  schema: ({ image }) => makeBlogSchema(image()),
 });
 
-export const collections = { blog };
+const projects = defineCollection({
+  loader: projectsLoader(),
+  schema: ({ image }) =>
+    makeProjectSchema(image()).refine(
+      p => p.diagram === undefined || p.diagramCaption !== undefined,
+      { message: 'diagramCaption is required when diagram is set', path: ['diagramCaption'] },
+    ),
+});
+
+export const collections = { blog, projects };

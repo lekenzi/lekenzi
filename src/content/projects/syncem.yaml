@@ -1,0 +1,31 @@
+title: Sync'em
+slug: syncem
+order: 2
+featured: true
+kicker: Team project · AI agents · 2025
+lede: "A workforce and project management platform built by a team for IIT Madras. I owned the project manager's side of it: the module, its six LangGraph agents, and the background jobs behind them."
+period: Sep – Dec 2025
+summary: "IIT Madras team project: a workforce and project management platform. I owned the project management module, wired in the LangGraph agents, and set up the Celery and Redis background jobs."
+tags:
+  - FastAPI
+  - Vue
+  - LangGraph
+  - Celery
+meta:
+  role: Project management module owner
+  when: Sep – Dec 2025
+  context: IIT Madras, Software Engineering, Agile team
+  stack: FastAPI, Vue, PostgreSQL, LangGraph, Celery
+problem: "Project managers spend hours on work that's mostly reading and summarising: turning client requirements into a plan, picking who should work on what, and writing daily reports and client updates."
+built:
+  - "The **project management module** end to end: Vue views and the FastAPI endpoints for clients, projects, requirements, roadmaps, team allocation, daily reports, employee reports and client emails."
+  - "**Six LangGraph agents** on Groq (Llama 3.3 70B), each a small graph that pulls the data it needs from the database first, then asks the model: requirements analysis, roadmap and milestones, team allocation, a daily progress report, a client progress email, and an employee performance report."
+  - "**Background jobs** with Celery and Redis for scheduled reports and emails, monitored in Flower, with MailHog catching every email in development."
+  - Shared the platform with teammates who built the Admin, HR and Employee portals.
+learned: "Working in a team with sprints and code review, and keeping six agents consistent: same shape of graph, data fetched before generation, and outputs a person can check."
+diagram: Syncem
+diagramCaption: The dashed box is the part I owned. Every agent reads the facts from the database before it calls the model, so its output is grounded in real project data.
+links:
+  - label: Team repo on GitHub ↗
+    url: https://github.com/21f3002473/soft-engg-project-sep-2025-se-SEP-25
+    primary: true
