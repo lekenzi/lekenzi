@@ -1,6 +1,12 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import react from '@astrojs/react';
+import keystatic from '@keystatic/astro';
+
+// Keystatic (the local content editor) and React (which it needs) are dev-only:
+// production builds contain no /keystatic or /api/keystatic routes and no Keystatic JS.
+const dev = process.env.NODE_ENV !== 'production';
 
 export default defineConfig({
   site: 'https://deondmello.me',
@@ -16,6 +22,8 @@ export default defineConfig({
         if (url.pathname !== '/' && !/\.[a-z0-9]+$/i.test(url.pathname)) url.pathname = url.pathname.replace(/\/$/, '') + '.html';
         return { ...item, url: url.href };
       },
+      filter: page => !page.includes('/keystatic'),
     }),
+    ...(dev ? [react(), keystatic()] : []),
   ],
 });
