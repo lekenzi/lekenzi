@@ -45,3 +45,4 @@ body: |
   The photo is converted to Lab colour space. The lightness channel L is already the grayscale image, so the network only has to predict the two colour channels, a and b. A U-Net generator paints them in, and a PatchGAN discriminator judges each 70×70 patch of the result for whether its colours look real for that grayscale image.
 
   Training mixes two signals: an L1 loss keeps colours close to the original, and the adversarial loss pushes them away from a safe, washed-out brown. The L1 term is weighted 100×, following pix2pix.
+ogImage: /og/projects/image-colorization.png
