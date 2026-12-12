@@ -1,0 +1,60 @@
+title: Ripen
+slug: ripen
+order: 1
+featured: true
+kicker: Desktop app · Rust · 2026
+lede: "A focus timer that lives in your menu bar. Every finished session ripens a little Pip that drops into a jar, so your week ends up as a jar of colour instead of a streak counter."
+period: Oct – Dec 2026
+summary: "A Rust focus timer for macOS, Windows and Linux: Pomodoro, countdown and stopwatch, a physics jar of Pips, app blocking, calendar sync and stats. Free to download."
+tags:
+  - Rust
+  - Tauri 2
+  - Leptos
+  - WebAssembly
+  - SQLite
+meta:
+  role: Solo, end to end, with an AI coding agent as pair programmer
+  when: Oct – Dec 2026
+  context: Personal project, built for my own daily use and released for free
+  stack: Rust, Tauri 2, Leptos (WASM), SQLite, rapier2d, objc2
+problem: "Every focus timer I tried either **nagged** me with streaks and scores or felt like a timesheet. I wanted one that stays out of the way in the menu bar, never drifts, survives my laptop sleeping, and shows me the week I actually had without turning it into a game I can lose."
+built:
+  - "**Three timers**: Pomodoro with short and long breaks, countdown and stopwatch, all driven from the menu bar, a floating mini pill or global shortcuts (⌥⌘P / S / T)."
+  - "**The jar**: each finished session ripens a Pip from green to coral and drops it into a jar drawn on a canvas with **rapier2d** physics compiled to WASM. Past weeks sit on a shelf."
+  - "**A timer engine you can trust**: a pure Rust state machine, `apply(state, event, now) -> (state, effects)`, with the clock injected. It stores a **deadline**, never a counter, so it cannot drift and keeps correct time across sleep."
+  - "**Crash-safe by design**: one actor is the only writer of timer state, and every transition is written to **SQLite** before it is broadcast to the UI, so a crash or force-quit loses nothing."
+  - "**Tags, notes and stats**: colour tags with their own timings, Markdown focus notes with full-text search (FTS5), and a timeline with day, week, month and year views. CSV and JSON export and import."
+  - "**macOS integration** through `objc2`: notifications with Start break / Skip / +5 min, app blocking with a Strict mode, EventKit calendar sync, auto-pause on screen lock and launch at login."
+  - "**Sound made by the app**: brown and pink noise with smooth fades, chimes and a persistent alarm, all synthesised rather than shipped as audio files."
+  - "**Public binaries, private source**: pushing a tag builds installers for all three platforms in CI, an audit script checks every bundle for secrets, local paths and source maps, and a separate code-free repo serves the downloads."
+learned: "The AI wrote most of the lines, but the design docs, the rules in the repo and the tests decided whether those lines were any good. A pure core with property tests (1,000 random sequences of up to 80 timer events, checked against invariants) caught bugs I would never have found by clicking around. Writing decisions down as ADRs mattered more than any single prompt: when I dropped the paid tier, one decision record changed the direction of the whole codebase cleanly."
+next: "Bring notifications, blocking and calendar sync to Windows and Linux, sign and notarise the macOS build so it opens without a warning, and add an in-app updater."
+stats:
+  - value: "14.4k"
+    label: lines of Rust
+  - value: "6"
+    label: Rust crates
+  - value: "116"
+    label: tests, plus property tests
+  - value: "7 weeks"
+    label: first commit to public release
+links:
+  - label: Download Ripen ↗
+    url: https://github.com/lekenzi/ripen-releases/releases/latest
+    primary: true
+  - label: Release notes ↗
+    url: https://github.com/lekenzi/ripen-releases
+  - label: How I built it (blog)
+    url: https://deondmello.me/posts/building-ripen-with-an-ai-pair-programmer.html
+diagram: ''
+cover: ../../assets/projects/ripen-cover.webp
+body: |-
+  #### See it in action
+
+  <video controls playsinline preload="metadata" poster="/videos/ripen-launch-poster.jpg" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;margin-top:8px">
+    <source src="/videos/ripen-launch.mp4" type="video/mp4">
+    <a href="/videos/ripen-launch.mp4">Watch the Ripen launch video</a>
+  </video>
+
+  The 40-second launch video: the timer, the jar, and the main features as animated demos.
+ogImage: /og/projects/ripen.png

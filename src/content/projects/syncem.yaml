@@ -1,6 +1,6 @@
 title: Sync'em
 slug: syncem
-order: 2
+order: 3
 featured: true
 kicker: Team project · AI agents · 2025
 lede: "A workforce and project management platform built by a team for IIT Madras. I owned the project manager's side of it: the module, its six LangGraph agents, and the background jobs behind them."

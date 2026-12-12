@@ -1,6 +1,6 @@
 title: QuizNexus
 slug: quiznexus
-order: 1
+order: 2
 featured: true
 kicker: AI advisor · Full stack · 2025
 lede: A quiz platform with admin and student portals, background jobs, and a LangGraph agent that reads each student's results and tells them what to study next.

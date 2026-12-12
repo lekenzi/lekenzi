@@ -1,6 +1,6 @@
 title: Image Colorization
 slug: image-colorization
-order: 3
+order: 4
 featured: true
 kicker: Deep learning · Final-year project · 2024
 lede: A GAN that adds colour to black-and-white photos, aimed at historical images. My final-year project at REVA University, later rebuilt as an installable Python tool.
